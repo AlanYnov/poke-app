@@ -1,0 +1,133 @@
+.pokemon-card {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+
+    .pokemon-card__image {
+      transform: scale(1.1);
+    }
+  }
+
+  &__number {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  &__image-container {
+    padding: 32px 16px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    min-height: 200px;
+  }
+
+  &__image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+  }
+
+  &__content {
+    padding: 20px;
+    background: white;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__name {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: #2d3748;
+    text-align: center;
+  }
+
+  &__types {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: auto;
+  }
+}
+
+.type-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  background: #f7fafc;
+  border-radius: 8px;
+
+  &__label {
+    font-size: 11px;
+    color: #718096;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  &__value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2d3748;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pokemon-card {
+    &__image-container {
+      min-height: 150px;
+    }
+
+    &__image {
+      width: 120px;
+      height: 120px;
+    }
+
+    &__name {
+      font-size: 18px;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<div class="pokemon-list-page">
+    <!-- Header -->
+    <header class="page-header">
+        <h1 class="page-title">Pokédex</h1>
+    </header>
+
+    @if(isLoading){
+    <!-- Loading -->
+    <div class="loading-container">
+        <div class="pokeball-spinner"></div>
+        <p>Chargement des Pokémon...</p>
+    </div>
+    }
+
+    @if(error && !isLoading){
+    <!-- Error -->
+    <div class="error-container">
+        <p class="error-message">{{ error }}</p>
+        <button class="btn btn-primary" (click)="loadPokemons()">
+            Réessayer
+        </button>
+    </div>
+    }
+
+    @if(!isLoading && !error && pokemons.length > 0){
+    <!-- Liste de Pokémon -->
+    <div class="pokemons-content">
+        <div class="pokemons-grid">
+            @for(pokemon of pokemons; track pokemon.id) {
+            <app-pokemon-card [pokemon]="pokemon" [routerLink]="['/pokemon', pokemon.id]"></app-pokemon-card>
+            }
+        </div>
+    </div>
+    }@else {
+    <!-- Empty state -->
+    <div class="empty-state">
+        <p>Aucun Pokémon trouvé.</p>
+    </div>
+    }
+</div>

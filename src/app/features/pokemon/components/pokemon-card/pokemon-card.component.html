@@ -1,0 +1,38 @@
+@if(pokemon){
+<article class="pokemon-card" (click)="onCardClick()">
+    <!-- Numéro -->
+    <div class="pokemon-card__number">{{ pokemonNumber }}</div>
+
+    <!-- Image -->
+    <div class="pokemon-card__image-container">
+        <img [src]="imageUrl" [alt]="pokemon.name" class="pokemon-card__image" />
+    </div>
+
+    <!-- Contenu -->
+    <div class="pokemon-card__content">
+        <h3 class="pokemon-card__name">{{ pokemon.name }}</h3>
+
+        <!-- Types -->
+        <div class="pokemon-card__types">
+            @for(type of pokemon.types; track $index) {
+            <span class="type-badge" [style.background]="pokemonService.getTypeColor(type.type.name)">
+                {{ type.type.name }}
+            </span>
+            }
+
+        </div>
+
+        <!-- Stats rapides -->
+        <div class="pokemon-card__stats">
+            <div class="stat">
+                <span class="stat__label">Height</span>
+                <span class="stat__value">{{ pokemon.height / 10 }}m</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">Weight</span>
+                <span class="stat__value">{{ pokemon.weight / 10 }}kg</span>
+            </div>
+        </div>
+    </div>
+</article>
+}
